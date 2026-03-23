@@ -1,0 +1,16 @@
+- name: Instalar nginx
+  apt:
+    name: nginx
+    state: present
+    update_cache: yes
+
+- name: Copiar archivo HTML
+  template:
+    src: index.html.j2
+    dest: /var/www/html/index.html
+
+- name: Asegurar que nginx esté iniciado
+  service:
+    name: nginx
+    state: started
+    enabled: true
